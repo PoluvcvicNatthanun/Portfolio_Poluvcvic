@@ -509,3 +509,23 @@ i, .fas, .far, .fab {
     opacity: 1;
     transform: translateY(0);
 }
+
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  border: none;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 1 !important; /* บังคับให้แสดงความชัด 100% ทับค่า 0.35 เดิม */
+}
+
+.video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: transparent !important; /* เอาเงาดำที่บังออก (หรือปรับเป็น rgba(10, 14, 23, 0.2) หากอยากให้มืดลงนิดหน่อย) */
+}

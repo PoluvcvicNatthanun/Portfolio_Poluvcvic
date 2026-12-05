@@ -135,3 +135,5 @@ function confirmNavigation(url) {
 
 updateDisplay();
 setInterval(updateDisplay, 1000);
+
+span.style.setProperty('--opacity', random(0.45, 0.85));

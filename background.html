@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Falling Code Background</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0d1117;
+      color: #ffffff;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #code-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .falling-item {
+      position: absolute;
+      top: -60px; /* เริ่มต้นเหนือขอบจอด้านบน */
+      user-select: none;
+      white-space: nowrap;
+      will-change: transform;
+      animation: fallDown var(--duration) linear infinite;
+      animation-delay: var(--delay);
+    }
+
+    /* แอนิเมชันไหลจากบนสุดลงล่างสุด */
+    @keyframes fallDown {
+      0% {
+        transform: translateY(0vh) rotate(var(--rot-start));
+        opacity: 0;
+      }
+      10% {
+        opacity: var(--opacity); /* ค่อยๆ ชัดขึ้นตอนพ้นขอบบน */
+      }
+      90% {
+        opacity: var(--opacity);
+      }
+      100% {
+        transform: translateY(115vh) rotate(var(--rot-end)); /* ทะลุขอบล่างหน้าจอ */
+        opacity: 0;
+      }
+    }
+
+    /* ตัวอย่างเนื้อหาหน้าเว็บ */
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="code-bg"></div>
+
+
+
+  <script>
+    const bgContainer = document.getElementById('code-bg');
+
+    const codeSnippets = [
+      '<div>', '</div>', '{ }', 'const', 'let', '=>',
+      'npm run dev', 'git push', 'async', 'await',
+      '0', '1', '&&', '||', 'return;', 'import',
+      '</>', 'SELECT *', 'API', 'JSON', 'true', 'false',
+      'try { }', 'catch (e)', '[ ]', '===', 'docker', 'sudo'
+    ];
+
+    const colors = [
+      '56, 189, 248',  // ฟ้า Cyan
+      '52, 211, 153',  // เขียว Emerald
+      '167, 139, 250'  // ม่วง Violet
+    ];
+
+    const itemCount = 50; // จำนวนชิ้นส่วนโค้ดที่ไหลพร้อมกัน
+    const random = (min, max) => Math.random() * (max - min) + min;
+
+    function createFallingCode() {
+      const span = document.createElement('span');
+      span.classList.add('falling-item');
+
+      // ฟังก์ชันสุ่มค่าใหม่ให้ตัวอักษร
+      const randomizeElement = () => {
+        const word = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        
+        span.innerText = word;
+        span.style.color = `rgb(${color})`;
+        span.style.left = `${random(0, 96)}vw`; // สุ่มตำแหน่งซ้าย-ขวา
+        span.style.fontSize = `${random(12, 24)}px`; // สุ่มขนาด
+        
+        span.style.setProperty('--opacity', random(0.15, 0.45));
+        span.style.setProperty('--rot-start', `${random(-15, 15)}deg`);
+        span.style.setProperty('--rot-end', `${random(-25, 25)}deg`);
+      };
+
+      // สุ่มความเร็วในการไหล (ยิ่งเลขน้อย ยิ่งไหลเร็ว)
+      const duration = random(6, 16);
+      const delay = random(-16, 0); // สุ่มให้กระจายตัวเต็มหน้าจอทันทีที่เปิดเว็บ
+
+      span.style.setProperty('--duration', `${duration}s`);
+      span.style.setProperty('--delay', `${delay}s`);
+
+      randomizeElement();
+
+      // เมื่อไหลลงถึงล่างสุด 1 รอบ ให้สุ่มตำแหน่งซ้าย-ขวาและคำศัพท์ใหม่ก่อนเริ่มรอบถัดไป
+      span.addEventListener('animationiteration', randomizeElement);
+
+      bgContainer.appendChild(span);
+    }
+
+    for (let i = 0; i < itemCount; i++) {
+      createFallingCode();
+    }
+  </script>
+
+</body>
+</html>
